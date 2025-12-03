@@ -1,0 +1,155 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0308
+header_name {.hpp}
+code_name {.cpp}
+Function {} {open
+} {
+  Fl_Window {} {open
+    xywh {110 108 600 400} type Double
+    code0 {\#include <cstdio>}
+    code1 {\#include "checkerboard.hpp"}
+    code2 {\#include "player.hpp"}
+    code3 {\#include "computer.hpp"} visible
+  } {
+    Fl_Tile {} {open
+      xywh {20 25 360 360} box BORDER_BOX color 1 align 129
+    } {
+      Fl_Button {} {
+        label {@circle}
+        xywh {20 70 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+        code0 {\#include <iostream>}
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {335 25 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {335 115 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {290 70 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {245 25 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {245 115 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {200 70 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {155 115 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {110 70 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {155 25 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {65 115 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        label {@circle}
+        callback Output_Hello
+        xywh {65 25 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19 labelcolor 1
+      }
+      Fl_Button {} {
+        xywh {20 160 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {335 205 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {245 205 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {155 205 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {65 205 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {290 160 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {200 160 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        xywh {110 160 45 45} box FLAT_BOX color 0
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {110 340 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {155 295 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {200 340 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {335 295 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {290 340 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {245 295 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {110 250 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {200 250 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {290 250 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {65 295 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {20 250 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+      Fl_Button {} {
+        label {@circle}
+        xywh {20 340 45 45} box FLAT_BOX color 0 labeltype SHADOW_LABEL labelsize 19
+      }
+    }
+    Fl_Output gameOutput {
+      label {output:}
+      xywh {440 27 150 46}
+    }
+  }
+  code {checkerboard gameBoard;
+gameBoard.setupBoard();} {}
+}
+
+Function {Output_Hello(Fl_Widget*, void*)} {open selected return_type void
+} {
+  code {gameOutput->value(gameBoard.displayBoard());} {}
+}
+
+Function {make_window()} {open
+} {}
